@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings | Moonleaf Resort</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="bg-mesh"></div>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-hotel"></i>
+            <span>Moonleaf Resort</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="/rooms" class="nav-item">
+                <i class="fas fa-bed"></i>
+                <span>Rooms</span>
+            </a>
+            <a href="/bookings" class="nav-item active">
+                <i class="fas fa-calendar-check"></i>
+                <span>Bookings</span>
+            </a>
+            <a href="/guests" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Guests</span>
+            </a>
+            <a href="/staff" class="nav-item">
+                <i class="fas fa-user-tie"></i>
+                <span>Staff</span>
+            </a>
+            <a href="/services" class="nav-item">
+                <i class="fas fa-concierge-bell"></i>
+                <span>Services</span>
+            </a>
+            <a href="/invoices" class="nav-item">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Billing</span>
+            </a>
+            <a href="/reviews" class="nav-item">
+                <i class="fas fa-star"></i>
+                <span>Reviews</span>
+            </a>
+            <div style="margin: 1.5rem 0; border-top: 1px solid var(--glass-border);"></div>
+            <a href="/welcome" class="nav-item" target="_blank">
+                <i class="fas fa-external-link-alt"></i>
+                <span>Guest Portal</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-wrapper">
+        <header class="top-bar">
+            <h2>Recent Reservations</h2>
+            <div class="user-profile">
+                <div class="search-box" style="width: 250px;">
+                    <i class="fas fa-filter"></i>
+                    <input type="text" placeholder="Filter by date...">
+                </div>
+            </div>
+        </header>
+
+        <div class="card" style="padding: 0; overflow: hidden; border-radius: 20px;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead style="background: rgba(255,255,255,0.02);">
+                    <tr>
+                        <th
+                            style="padding: 1.5rem; text-align: left; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">
+                            Guest Name</th>
+                        <th
+                            style="padding: 1.5rem; text-align: left; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">
+                            Room</th>
+                        <th
+                            style="padding: 1.5rem; text-align: left; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">
+                            Check In</th>
+                        <th
+                            style="padding: 1.5rem; text-align: left; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">
+                            Check Out</th>
+                        <th
+                            style="padding: 1.5rem; text-align: left; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">
+                            Status</th>
+                        <th
+                            style="padding: 1.5rem; text-align: left; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">
+                            Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="booking-list">
+                    <% if (typeof bookings !=='undefined' && bookings.length> 0) { %>
+                        <% bookings.forEach(item=> { %>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                        <img src="https://ui-avatars.com/api/?name=<%= item.guest_name %>&background=random"
+                                            style="width: 32px; border-radius: 50%;">
+                                        <span>
+                                            <%= item.guest_name %>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>Room <%= item.room_number %>
+                                </td>
+                                <td>
+                                    <%= new Date(item.check_in_date).toLocaleDateString() %>
+                                </td>
+                                <td>
+                                    <%= new Date(item.check_out_date).toLocaleDateString() %>
+                                </td>
+                                <td><span
+                                        class="status-pill <%= item.status === 'Confirmed' ? 'pill-success' : 'pill-pending' %>">
+                                        <%= item.status %>
+                                    </span></td>
+                                <td><a href="/guests/<%= item.guest_id %>" class="btn"
+                                        style="margin-top:0; padding: 0.4rem 0.8rem; font-size: 0.8rem; text-decoration: none; display: inline-block;">Details</a>
+                                </td>
+                            </tr>
+                            <% }); %>
+                                <% } else { %>
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; color: var(--text-muted);">No
+                                            bookings found.</td>
+                                    </tr>
+                                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <style>
+        tr {
+            border-bottom: 1px solid var(--glass-border);
+            transition: background 0.3s;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        td {
+            padding: 1.25rem 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .status-pill {
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .pill-success {
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+        }
+
+        .pill-pending {
+            background: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
+        }
+    </style>
+
+    <script>
+        // Optional: Client-side features can remain here
+    </script>
+</body>
+
+</html>

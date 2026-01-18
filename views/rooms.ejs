@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms | Moonleaf Resort</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="bg-mesh"></div>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-hotel"></i>
+            <span>Moonleaf Resort</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="/rooms" class="nav-item active">
+                <i class="fas fa-bed"></i>
+                <span>Rooms</span>
+            </a>
+            <a href="/bookings" class="nav-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Bookings</span>
+            </a>
+            <a href="/guests" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Guests</span>
+            </a>
+            <a href="/staff" class="nav-item">
+                <i class="fas fa-user-tie"></i>
+                <span>Staff</span>
+            </a>
+            <a href="/services" class="nav-item">
+                <i class="fas fa-concierge-bell"></i>
+                <span>Services</span>
+            </a>
+            <a href="/invoices" class="nav-item">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Billing</span>
+            </a>
+            <a href="/reviews" class="nav-item">
+                <i class="fas fa-star"></i>
+                <span>Reviews</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-wrapper">
+        <header class="top-bar">
+            <h2>Room Inventory</h2>
+            <div class="user-profile">
+                <button class="btn" style="margin-top:0" onclick="openModal()">+ Add Room</button>
+            </div>
+        </header>
+
+        <section>
+            <div class="dashboard-grid" id="room-list">
+                <!-- Rooms will be loaded here -->
+                <div class="card">
+                    <p>Fetching inventory...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Room Modal -->
+    <div id="addRoomModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 style="margin-bottom: 1.5rem; color: var(--text-light);">Add New Room</h2>
+            <form id="addRoomForm" onsubmit="handleAddRoom(event)">
+                <div class="form-group">
+                    <label>Room Number</label>
+                    <input type="text" name="room_number" required placeholder="e.g. 305">
+                </div>
+                <div class="form-group">
+                    <label>Room Type</label>
+                    <select name="room_type" required>
+                        <option value="Single">Single</option>
+                        <option value="Double">Double</option>
+                        <option value="Suite">Suite</option>
+                        <option value="Deluxe">Deluxe</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price Per Night ($)</label>
+                    <input type="number" name="price_per_night" required min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Initial Status</label>
+                    <select name="status">
+                        <option value="Available">Available</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Create Room</button>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: rgba(23, 23, 23, 0.95);
+            margin: 10% auto;
+            padding: 2rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            color: var(--text-muted);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: var(--text-light);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-available {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .status-occupied {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .status-maintenance {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+    </style>
+
+    <script>
+        async function fetchRooms() {
+            try {
+                const response = await fetch('/api/rooms');
+                const rooms = await response.json();
+
+                // Get filter from URL
+                const urlParams = new URLSearchParams(window.location.search);
+                const filter = urlParams.get('filter');
+
+                // Filter rooms if a filter is present
+                const displayRooms = filter ? rooms.filter(r => r.status === filter) : rooms;
+
+                // Update header if filtered
+                if (filter) {
+                    document.querySelector('.top-bar h2').textContent = `${filter} Rooms`;
+                }
+
+                const container = document.getElementById('room-list');
+                container.innerHTML = '';
+
+                if (displayRooms.length === 0) {
+                    container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">No rooms found matching this filter.</p>';
+                    return;
+                }
+
+                const roomImages = {
+                    'Single': 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=500&q=80',
+                    'Double': 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=500&q=80',
+                    'Suite': 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=500&q=80',
+                    'Deluxe': 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=500&q=80'
+                };
+                const defaultImage = 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=500&q=80';
+
+                displayRooms.forEach((room, idx) => {
+                    const card = document.createElement('div');
+                    card.className = `card stagger-${(idx % 6) + 1}`;
+
+                    const roomImg = roomImages[room.room_type] || defaultImage;
+
+                    card.innerHTML = `
+                        <span class="status-badge status-${room.status.toLowerCase()}">${room.status}</span>
+                        <div style="height: 160px; overflow: hidden; border-radius: 12px; margin: 0.5rem 0 1rem 0;">
+                            <img src="${roomImg}" alt="${room.room_type}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                        </div>
+                        <h3>Room ${room.room_number}</h3>
+                        <p style="margin-bottom: 0.5rem;">${room.room_type}</p>
+                        ${(room.status !== 'Available' && room.release_date) ?
+                            `<p style="font-size: 0.85rem; color: #ef4444; margin-bottom: 1rem;">
+                                <i class="far fa-clock"></i> Free by: ${new Date(room.release_date).toLocaleDateString()} 11:00 AM
+                            </p>`
+                            : '<p style="margin-bottom: 1rem;">&nbsp;</p>'}
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 1.25rem; font-weight: 800; color: var(--primary);">₹${room.price_per_night}</span>
+                            <button class="btn" style="margin-top:0; padding: 0.5rem 1rem;" onclick="handleBook(${room.id}, '${room.status}')">Book</button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Auth check from server-side EJS
+        const isLoggedIn = <%= user ? 'true' : 'false' %>;
+
+        // Modal Logic
+        const modal = document.getElementById('addRoomModal');
+
+        function openModal() {
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        async function handleAddRoom(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch('/api/rooms', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    alert('Room created successfully!');
+                    closeModal();
+                    e.target.reset();
+                    fetchRooms(); // Refresh the grid
+                } else {
+                    const err = await response.json();
+                    alert('Error: ' + err.error);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Failed to create room.');
+            }
+        }
+
+        function handleBook(roomId, status) {
+            if (status !== 'Available') {
+                alert('This room is currently not available for booking.');
+                return;
+            }
+
+            if (!isLoggedIn) {
+                // Redirect to login, potentially with a return URL if we implemented that
+                window.location.href = '/auth/login';
+            } else {
+                // Proceed to booking page
+                window.location.href = '/guest/book-room';
+            }
+        }
+
+        fetchRooms();
+    </script>
+</body>
+
+</html>

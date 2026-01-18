@@ -1,0 +1,157 @@
+<%- include('partials/header') %>
+
+    <div class="main-content" style="text-align: center; padding: 0;">
+        <div style="
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('/images/hotel-front.png');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 4rem;
+            position: relative;
+        ">
+            <h1
+                style="font-size: 4.5rem; font-weight: 800; margin-bottom: 1.5rem; color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,0.5); letter-spacing: -1px;">
+                Experience Pure Nature & Luxury</h1>
+            <p
+                style="font-size: 1.4rem; color: rgba(255,255,255,0.9); max-width: 700px; margin: 0 auto; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">
+                Welcome to Grand Moonleaf Resort, where elegance meets nature. Immerse yourself in our lush vertical
+                gardens and world-class amenities.
+            </p>
+        </div>
+
+        <h2 style="color: var(--text-main); margin-bottom: 2rem; font-weight: 700;">Your Tropical Getaway Awaits</h2>
+
+        <div style="display: flex; justify-content: center; gap: 2rem;">
+            <a href="/guest/book-room" class="btn" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                <i class="fas fa-calendar-alt" style="margin-right: 10px;"></i> Book a Room
+            </a>
+            <a href="/auth/register" class="btn"
+                style="padding: 1rem 2.5rem; font-size: 1.1rem; background: rgba(139, 92, 246, 0.1); color: var(--primary-dark); border: 1px solid var(--primary-light); box-shadow: none;">
+                Join Loyalty Program
+            </a>
+        </div>
+
+
+        <div class="stats-grid" style="margin-top: 6rem;">
+            <div class="card stagger-1">
+                <i class="fas fa-swimmer"></i>
+                <h3>Infinity Pool</h3>
+                <p>Relax in our temperature-controlled pool with a city view.</p>
+            </div>
+            <div class="card stagger-2">
+                <i class="fas fa-utensils"></i>
+                <h3>Fine Dining</h3>
+                <p>Savor exquisite cuisines prepared by world-renowned chefs.</p>
+            </div>
+            <div class="card stagger-3">
+                <i class="fas fa-spa"></i>
+                <h3>Luxury Spa</h3>
+                <p>Rejuvenate your senses with our premium wellness treatments.</p>
+            </div>
+        </div>
+
+        <!-- Nearby Attractions Section -->
+        <div style="margin-top: 6rem; text-align: center; padding: 0 1rem;">
+            <h2 style="color: var(--text-main); margin-bottom: 2.5rem; font-weight: 800; font-size: 2.5rem;">Discover
+                Nearby Gems</h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+
+
+
+                <!-- Attraction 1 -->
+                <div class="card" style="padding: 0; overflow: hidden; text-align: left; transition: transform 0.3s;">
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="/images/attraction-hill.png" alt="Mountain Peak"
+                            style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;">
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-main);">Cloud Nine Hill Station</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                            Just a 30-minute drive away, experience breathtaking panoramic views of the entire valley.
+                        </p>
+                        <a href="#"
+                            style="color: var(--primary); font-weight: 600; font-size: 0.9rem; text-decoration: none;">Explore
+                            Details &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Attraction 2 -->
+                <div class="card" style="padding: 0; overflow: hidden; text-align: left;">
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="/images/attraction-forest.png" alt="Forest Trail"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-main);">Emerald Forest Trails</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                            Ideal for trekking enthusiasts, offering serene paths through dense pine forests and hidden
+                            waterfalls.
+                        </p>
+                        <a href="#"
+                            style="color: var(--primary); font-weight: 600; font-size: 0.9rem; text-decoration: none;">View
+                            Map &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Attraction 3 -->
+                <div class="card" style="padding: 0; overflow: hidden; text-align: left;">
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="/images/attraction-river.png" alt="River Rafting"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-main);">Blue River Adventures</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                            Experience the thrill of white-water rafting or enjoy a peaceful boat ride just 15km north.
+                        </p>
+                        <a href="#"
+                            style="color: var(--primary); font-weight: 600; font-size: 0.9rem; text-decoration: none;">Book
+                            Activity &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Attraction 4 -->
+                <div class="card" style="padding: 0; overflow: hidden; text-align: left;">
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="/images/attraction-waterfall.png" alt="Crystal Waterfall"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-main);">Crystal Cascades</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                            A hidden gem in the jungle, perfect for a refreshing dip and nature photography.
+                        </p>
+                        <a href="#"
+                            style="color: var(--primary); font-weight: 600; font-size: 0.9rem; text-decoration: none;">View
+                            Location &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Attraction 5 -->
+                <div class="card" style="padding: 0; overflow: hidden; text-align: left;">
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="/images/attraction-bungee.png" alt="Bungee Jumping"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-main);">SkyHigh Bungee</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                            For the adrenaline junkies! Jump from the 200m suspension bridge overlooking the canyon.
+                        </p>
+                        <a href="#"
+                            style="color: var(--primary); font-weight: 600; font-size: 0.9rem; text-decoration: none;">Book
+                            Jump &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>

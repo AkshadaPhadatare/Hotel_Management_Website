@@ -1,0 +1,466 @@
+{
+  "booking_services": [
+    {
+      "id": 1,
+      "booking_id": 1,
+      "service_id": 8,
+      "quantity": 1,
+      "booking_date": "2026-01-15T08:56:26.000Z"
+    },
+    {
+      "id": 2,
+      "booking_id": 3,
+      "service_id": 4,
+      "quantity": 1,
+      "booking_date": "2026-01-15T11:34:50.000Z"
+    },
+    {
+      "id": 3,
+      "booking_id": 6,
+      "service_id": 4,
+      "quantity": 1,
+      "booking_date": "2026-01-15T12:02:28.000Z"
+    },
+    {
+      "id": 4,
+      "booking_id": 4,
+      "service_id": 7,
+      "quantity": 1,
+      "booking_date": "2026-01-15T12:30:50.000Z"
+    },
+    {
+      "id": 5,
+      "booking_id": 4,
+      "service_id": 7,
+      "quantity": 1,
+      "booking_date": "2026-01-15T12:31:15.000Z"
+    },
+    {
+      "id": 6,
+      "booking_id": 6,
+      "service_id": 5,
+      "quantity": 1,
+      "booking_date": "2026-01-16T07:01:38.000Z"
+    },
+    {
+      "id": 7,
+      "booking_id": 6,
+      "service_id": 5,
+      "quantity": 1,
+      "booking_date": "2026-01-16T07:01:41.000Z"
+    },
+    {
+      "id": 8,
+      "booking_id": 7,
+      "service_id": 7,
+      "quantity": 1,
+      "booking_date": "2026-01-16T10:31:56.000Z"
+    },
+    {
+      "id": 9,
+      "booking_id": 7,
+      "service_id": 6,
+      "quantity": 1,
+      "booking_date": "2026-01-16T10:32:00.000Z"
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1,
+      "guest_id": 1,
+      "room_id": 1,
+      "check_in_date": "2026-01-14T18:30:00.000Z",
+      "check_out_date": "2026-01-17T18:30:00.000Z",
+      "total_amount": "300.00",
+      "status": "Pending",
+      "created_at": "2026-01-15T07:38:29.000Z"
+    },
+    {
+      "id": 2,
+      "guest_id": 1,
+      "room_id": 2,
+      "check_in_date": "2026-01-14T18:30:00.000Z",
+      "check_out_date": "2026-01-16T18:30:00.000Z",
+      "total_amount": "500.00",
+      "status": "CheckedIn",
+      "created_at": "2026-01-15T10:11:46.000Z"
+    },
+    {
+      "id": 3,
+      "guest_id": 1,
+      "room_id": 1,
+      "check_in_date": "2026-01-14T18:30:00.000Z",
+      "check_out_date": "2026-01-18T18:30:00.000Z",
+      "total_amount": "480.00",
+      "status": "Pending",
+      "created_at": "2026-01-15T11:34:19.000Z"
+    },
+    {
+      "id": 4,
+      "guest_id": 1,
+      "room_id": 1,
+      "check_in_date": "2026-01-15T18:30:00.000Z",
+      "check_out_date": "2026-01-19T18:30:00.000Z",
+      "total_amount": "480.00",
+      "status": "Pending",
+      "created_at": "2026-01-15T11:50:59.000Z"
+    },
+    {
+      "id": 5,
+      "guest_id": 4,
+      "room_id": 8,
+      "check_in_date": "2026-01-15T18:30:00.000Z",
+      "check_out_date": "2026-01-19T18:30:00.000Z",
+      "total_amount": "780.00",
+      "status": "Pending",
+      "created_at": "2026-01-15T11:57:40.000Z"
+    },
+    {
+      "id": 6,
+      "guest_id": 4,
+      "room_id": 1,
+      "check_in_date": "2026-01-22T18:30:00.000Z",
+      "check_out_date": "2026-01-25T18:30:00.000Z",
+      "total_amount": "360.00",
+      "status": "Pending",
+      "created_at": "2026-01-15T11:58:14.000Z"
+    },
+    {
+      "id": 7,
+      "guest_id": 5,
+      "room_id": 1,
+      "check_in_date": "2026-01-22T18:30:00.000Z",
+      "check_out_date": "2026-01-20T18:30:00.000Z",
+      "total_amount": "8000.00",
+      "status": "Pending",
+      "created_at": "2026-01-16T10:31:39.000Z"
+    }
+  ],
+  "feedback": [
+    {
+      "id": 1,
+      "guest_id": 1,
+      "rating": 4,
+      "comment": "Its nice experiance to stay at here ,thank you for the perfect service",
+      "created_at": "2026-01-15T07:37:36.000Z"
+    },
+    {
+      "id": 2,
+      "guest_id": 4,
+      "rating": 5,
+      "comment": "Absolutely stunning resort! The staff was incredibly helpful and the room was pristine.",
+      "created_at": "2026-01-15T12:25:07.000Z"
+    },
+    {
+      "id": 3,
+      "guest_id": 4,
+      "rating": 4,
+      "comment": "Great experience overall, but the spa was fully booked.",
+      "created_at": "2026-01-15T12:25:07.000Z"
+    },
+    {
+      "id": 4,
+      "guest_id": 2,
+      "rating": 5,
+      "comment": "Best vacation ever. The 'Suite' was worth every penny.",
+      "created_at": "2026-01-15T12:25:07.000Z"
+    },
+    {
+      "id": 5,
+      "guest_id": 5,
+      "rating": 5,
+      "comment": "",
+      "created_at": "2026-01-16T10:34:47.000Z"
+    }
+  ],
+  "guest_requests": [],
+  "guests": [
+    {
+      "id": 1,
+      "full_name": "riya",
+      "email": "riya123@gmail.com",
+      "password": "$2b$10$tkFdGc7KJyVjz3BSSrwyR.mnmZIpkyHg1I9SiiGOB3cvPr9qRS6Ja",
+      "phone": "2445679876",
+      "id_proof": "466538824",
+      "created_at": "2026-01-15T07:35:05.000Z",
+      "loyalty_points": 120
+    },
+    {
+      "id": 2,
+      "full_name": "ansh sharma",
+      "email": "ansh45@gmail.com",
+      "password": "$2b$10$Z2CZtckLcJLLBOi8bT64o.I5ZLLpybEJDhVC/kgE3NU0.EjQ7Pj8C",
+      "phone": "5467875623",
+      "id_proof": "23453429834",
+      "created_at": "2026-01-15T11:54:55.000Z",
+      "loyalty_points": 120
+    },
+    {
+      "id": 4,
+      "full_name": "ansh sing",
+      "email": "ansh4345@gmail.com",
+      "password": "$2b$10$Bcoqw5HxK9YEh0FElGa.lepEbooXU2BAzVcq555cXtzD2oNDQDH5O",
+      "phone": "5467875623",
+      "id_proof": "23453429834",
+      "created_at": "2026-01-15T11:56:38.000Z",
+      "loyalty_points": 120
+    },
+    {
+      "id": 5,
+      "full_name": "Yashti Verma",
+      "email": "yashti45@gmail.com",
+      "password": "$2b$10$Ilw0U4eXMuYBjESjTCBqXudGchpc49Tg2HbXCBykj1R.l6QDNM/2W",
+      "phone": "5578596354",
+      "id_proof": "54788285559",
+      "created_at": "2026-01-16T10:30:24.000Z",
+      "loyalty_points": 0
+    }
+  ],
+  "payments": [],
+  "rooms": [
+    {
+      "id": 1,
+      "room_number": "101",
+      "room_type": "Single",
+      "price_per_night": "8000.00",
+      "status": "Available",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 2,
+      "room_number": "102",
+      "room_type": "Single",
+      "price_per_night": "8000.00",
+      "status": "Occupied",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 3,
+      "room_number": "103",
+      "room_type": "Single",
+      "price_per_night": "8000.00",
+      "status": "Available",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 4,
+      "room_number": "104",
+      "room_type": "Single",
+      "price_per_night": "8000.00",
+      "status": "Available",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 5,
+      "room_number": "105",
+      "room_type": "Single",
+      "price_per_night": "8000.00",
+      "status": "Maintenance",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 6,
+      "room_number": "201",
+      "room_type": "Double",
+      "price_per_night": "12000.00",
+      "status": "Available",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 7,
+      "room_number": "202",
+      "room_type": "Double",
+      "price_per_night": "12000.00",
+      "status": "Available",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 8,
+      "room_number": "203",
+      "room_type": "Double",
+      "price_per_night": "12000.00",
+      "status": "Available",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 9,
+      "room_number": "204",
+      "room_type": "Double",
+      "price_per_night": "12000.00",
+      "status": "Available",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 10,
+      "room_number": "205",
+      "room_type": "Double",
+      "price_per_night": "12000.00",
+      "status": "Available",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 11,
+      "room_number": "301",
+      "room_type": "Deluxe",
+      "price_per_night": "15000.00",
+      "status": "Available",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 12,
+      "room_number": "302",
+      "room_type": "Deluxe",
+      "price_per_night": "15000.00",
+      "status": "Available",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 13,
+      "room_number": "303",
+      "room_type": "Deluxe",
+      "price_per_night": "15000.00",
+      "status": "Available",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 14,
+      "room_number": "304",
+      "room_type": "Deluxe",
+      "price_per_night": "15000.00",
+      "status": "Available",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 15,
+      "room_number": "401",
+      "room_type": "Suite",
+      "price_per_night": "25000.00",
+      "status": "Available",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 16,
+      "room_number": "402",
+      "room_type": "Suite",
+      "price_per_night": "25000.00",
+      "status": "Available",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    },
+    {
+      "id": 17,
+      "room_number": "403",
+      "room_type": "Suite",
+      "price_per_night": "25000.00",
+      "status": "Available",
+      "created_at": "2026-01-15T09:43:31.000Z"
+    }
+  ],
+  "services": [
+    {
+      "id": 4,
+      "service_name": "Fine Dining",
+      "price": "4500.00",
+      "image_url": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80",
+      "description": "Experience world-class culinary delights prepared by our executive chefs in a romantic atmosphere.",
+      "created_at": "2026-01-15T07:42:15.000Z"
+    },
+    {
+      "id": 5,
+      "service_name": "Luxury Spa & Wellness",
+      "price": "6000.00",
+      "image_url": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80",
+      "description": "Rejuvenate your body and soul with our signature massage therapies and premium skincare treatments.",
+      "created_at": "2026-01-15T07:42:15.000Z"
+    },
+    {
+      "id": 6,
+      "service_name": "Rooftop Lounge",
+      "price": "2500.00",
+      "image_url": "https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?auto=format&fit=crop&w=800&q=80",
+      "description": "Sip on handcrafted cocktails while enjoying panoramic views of the city skyline.",
+      "created_at": "2026-01-15T07:42:15.000Z"
+    },
+    {
+      "id": 7,
+      "service_name": "Infinity Pool Access",
+      "price": "1200.00",
+      "image_url": "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=800&q=80",
+      "description": "Enjoy a day of relaxation by our temperature-controlled infinity pool with complimentary refreshments.",
+      "created_at": "2026-01-15T07:42:15.000Z"
+    },
+    {
+      "id": 8,
+      "service_name": "Private Guided Tour",
+      "price": "8500.00",
+      "image_url": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
+      "description": "Discover hidden gems of the city with our expert local guides in a private luxury car.",
+      "created_at": "2026-01-15T07:42:15.000Z"
+    },
+    {
+      "id": 9,
+      "service_name": "Personal Yoga Session",
+      "price": "6000.00",
+      "image_url": "https://images.unsplash.com/photo-1510832198440-a52376950479?auto=format&fit=crop&w=800&q=80",
+      "description": "Find your inner peace with a customized yoga and meditation session on our tranquil garden terrace.",
+      "created_at": "2026-01-15T07:42:15.000Z"
+    },
+    {
+      "id": 10,
+      "service_name": "Airport Pickup",
+      "price": "6500.00",
+      "image_url": "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=80",
+      "description": "Luxury airport transfer in our premium fleet.",
+      "created_at": "2026-01-15T12:22:44.000Z"
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "UQhZoYsLvYDt5MuciAKH-nScPHVKN8cH",
+      "expires": 1768630646,
+      "data": "{\"cookie\":{\"originalMaxAge\":86400000,\"expires\":\"2026-01-16T07:35:39.244Z\",\"httpOnly\":true,\"path\":\"/\"},\"user\":{\"id\":1,\"full_name\":\"riya\",\"email\":\"riya123@gmail.com\"}}"
+    },
+    {
+      "session_id": "XCmEoFbrVZkEFCsNLrBq6MEidU8_ZIoL",
+      "expires": 1768645559,
+      "data": "{\"cookie\":{\"originalMaxAge\":86400000,\"expires\":\"2026-01-16T11:57:04.828Z\",\"httpOnly\":true,\"path\":\"/\"},\"user\":{\"id\":4,\"full_name\":\"ansh sing\",\"email\":\"ansh4345@gmail.com\"}}"
+    }
+  ],
+  "staff": [
+    {
+      "id": 1,
+      "name": "John Manager",
+      "role": "Manager",
+      "email": "john@hotel.com",
+      "phone": "1234567890",
+      "salary": "50000.00",
+      "shift": "Morning",
+      "status": "Active",
+      "joined_at": "2026-01-14T18:30:00.000Z",
+      "created_at": "2026-01-15T12:07:29.000Z"
+    },
+    {
+      "id": 2,
+      "name": "Alice Frontdesk",
+      "role": "Receptionist",
+      "email": "alice@hotel.com",
+      "phone": "0987654321",
+      "salary": "30000.00",
+      "shift": "Evening",
+      "status": "Active",
+      "joined_at": "2026-01-14T18:30:00.000Z",
+      "created_at": "2026-01-15T12:07:29.000Z"
+    },
+    {
+      "id": 3,
+      "name": "atiksh sing",
+      "role": "Chef",
+      "email": "atiksha123@gmail.com",
+      "phone": "+91238943542",
+      "salary": "500.00",
+      "shift": "Morning",
+      "status": "Active",
+      "joined_at": "2026-01-15T18:30:00.000Z",
+      "created_at": "2026-01-16T09:55:46.000Z"
+    }
+  ]
+}

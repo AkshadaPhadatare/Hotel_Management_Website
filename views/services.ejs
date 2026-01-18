@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Moonleaf Resort</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="bg-mesh"></div>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-hotel"></i>
+            <span>Moonleaf Resort</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="/rooms" class="nav-item">
+                <i class="fas fa-bed"></i>
+                <span>Rooms</span>
+            </a>
+            <a href="/bookings" class="nav-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Bookings</span>
+            </a>
+            <a href="/guests" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Guests</span>
+            </a>
+            <a href="/staff" class="nav-item">
+                <i class="fas fa-user-tie"></i>
+                <span>Staff</span>
+            </a>
+            <a href="/services" class="nav-item active">
+                <i class="fas fa-concierge-bell"></i>
+                <span>Services</span>
+            </a>
+            <a href="/invoices" class="nav-item">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Billing</span>
+            </a>
+            <a href="/reviews" class="nav-item">
+                <i class="fas fa-star"></i>
+                <span>Reviews</span>
+            </a>
+            <div style="margin: 1.5rem 0; border-top: 1px solid var(--glass-border);"></div>
+            <a href="/welcome" class="nav-item" target="_blank">
+                <i class="fas fa-external-link-alt"></i>
+                <span>Guest Portal</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-wrapper">
+        <header class="top-bar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search services...">
+            </div>
+            <div class="user-profile">
+                <div style="text-align: right;">
+                    <p style="font-weight: 700; margin-bottom: 2px;">Alex Rivera</p>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Hotel Admin</p>
+                </div>
+                <div class="avatar">
+                    <img src="https://ui-avatars.com/api/?name=Alex+Rivera&background=random" alt="Admin">
+                </div>
+            </div>
+        </header>
+
+        <section style="margin-bottom: 3rem;">
+            <h1
+                style="font-size: 2.5rem; font-weight: 800; background: linear-gradient(to right, var(--primary-dark), var(--text-muted)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                Premium Services</h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Curated experiences for our distinguished guests.
+            </p>
+        </section>
+
+        <div class="dashboard-grid">
+            <% services.forEach((service, index)=> { %>
+                <div class="card stagger-<%= (index % 6) + 1 %>"
+                    style="padding: 0; overflow: hidden; height: 100%; display: flex; flex-direction: column;">
+                    <div style="height: 220px; position: relative; background: var(--card-bg);">
+                        <img src="<%= service.image_url %>" alt="<%= service.service_name %>"
+                            onerror="this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80'"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                        <div
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, transparent, rgba(15, 23, 42, 0.8));">
+                        </div>
+                        <div style="position: absolute; bottom: 1.5rem; left: 1.5rem;">
+                            <span
+                                style="background: var(--primary); color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; box-shadow: 0 4px 10px rgba(139, 92, 246, 0.4);">₹
+                                <%= service.price %>
+                            </span>
+                        </div>
+                    </div>
+                    <div style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column;">
+                        <h3 style="margin-bottom: 0.75rem;">
+                            <%= service.service_name %>
+                        </h3>
+                        <p
+                            style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.5rem; flex: 1;">
+                            <%= service.description %>
+                        </p>
+                        <div style="display: flex; gap: 1rem;">
+                            <% if (user && user.id) { %>
+                                <button class="btn add-service-btn" data-id="<%= service.id %>"
+                                    data-name="<%= service.service_name %>"
+                                    style="margin: 0; flex: 1; font-size: 0.85rem;">
+                                    <i class="fas fa-plus"></i> Add to Stay
+                                </button>
+                                <% } else { %>
+                                    <button class="btn" style="margin: 0; flex: 1; font-size: 0.85rem;">Edit
+                                        Service</button>
+                                    <button class="btn"
+                                        style="margin: 0; background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); box-shadow: none;">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                    <% } %>
+                        </div>
+                    </div>
+                </div>
+                <% }) %>
+
+                    <!-- Add New Service Card - Only for Admin -->
+                    <% if (!user || !user.id) { %>
+                        <div class="card"
+                            style="display: flex; flex-direction: column; justify-content: center; align-items: center; border: 2px dashed var(--glass-border); background: transparent; cursor: pointer;">
+                            <div
+                                style="width: 60px; height: 60px; border-radius: 50%; background: var(--card-bg); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                                <i class="fas fa-plus"
+                                    style="font-size: 1.5rem; color: var(--primary); margin: 0; background: none;"></i>
+                            </div>
+                            <h3 style="margin: 0;">Add New Service</h3>
+                            <p
+                                style="color: var(--text-muted); text-align: center; margin-top: 0.5rem; font-size: 0.9rem;">
+                                Expand your hotel's offerings</p>
+                        </div>
+                        <% } %>
+        </div>
+
+
+
+        <!-- Nearby Attractions Section -->
+        <section style="margin: 4rem 0 2rem 0; padding: 0 2rem;">
+            <h2
+                style="font-size: 2.5rem; font-weight: 800; background: linear-gradient(to right, var(--primary-dark), var(--text-muted)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 2rem; text-align: center;">
+                Discover Nearby Gems</h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+
+                <!-- Attraction 1 -->
+                <div class="card"
+                    style="padding: 0; overflow: hidden; text-align: left; transition: transform 0.3s; background: var(--card-bg); border: 1px solid var(--glass-border);">
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="/images/attraction-hill.png" alt="Mountain Peak"
+                            style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;">
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-main);">Cloud Nine Hill Station</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                            Just a 30-minute drive away, experience breathtaking panoramic views of the entire valley.
+                        </p>
+                        <a href="#"
+                            style="color: var(--primary); font-weight: 600; font-size: 0.9rem; text-decoration: none;">Explore
+                            Details &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Attraction 2 -->
+                <div class="card"
+                    style="padding: 0; overflow: hidden; text-align: left; background: var(--card-bg); border: 1px solid var(--glass-border);">
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="/images/attraction-forest.png" alt="Forest Trail"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-main);">Emerald Forest Trails</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                            Ideal for trekking enthusiasts, offering serene paths through dense pine forests and hidden
+                            waterfalls.
+                        </p>
+                        <a href="#"
+                            style="color: var(--primary); font-weight: 600; font-size: 0.9rem; text-decoration: none;">View
+                            Map &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Attraction 3 -->
+                <div class="card"
+                    style="padding: 0; overflow: hidden; text-align: left; background: var(--card-bg); border: 1px solid var(--glass-border);">
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="/images/attraction-river.png" alt="River Rafting"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-main);">Blue River Adventures</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                            Experience the thrill of white-water rafting or enjoy a peaceful boat ride just 15km north.
+                        </p>
+                        <a href="#"
+                            style="color: var(--primary); font-weight: 600; font-size: 0.9rem; text-decoration: none;">Book
+                            Activity &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Attraction 4 -->
+                <div class="card"
+                    style="padding: 0; overflow: hidden; text-align: left; background: var(--card-bg); border: 1px solid var(--glass-border);">
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="/images/attraction-waterfall.png" alt="Crystal Waterfall"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-main);">Crystal Cascades</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                            A hidden gem in the jungle, perfect for a refreshing dip and nature photography.
+                        </p>
+                        <a href="#"
+                            style="color: var(--primary); font-weight: 600; font-size: 0.9rem; text-decoration: none;">View
+                            Location &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Attraction 5 -->
+                <div class="card"
+                    style="padding: 0; overflow: hidden; text-align: left; background: var(--card-bg); border: 1px solid var(--glass-border);">
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="/images/attraction-bungee.png" alt="Bungee Jumping"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-main);">SkyHigh Bungee</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                            For the adrenaline junkies! Jump from the 200m suspension bridge overlooking the canyon.
+                        </p>
+                        <a href="#"
+                            style="color: var(--primary); font-weight: 600; font-size: 0.9rem; text-decoration: none;">Book
+                            Jump &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <div id="toast"
+        style="position: fixed; bottom: 2rem; right: 2rem; background: var(--primary); color: white; padding: 1rem 2rem; border-radius: 12px; display: none; z-index: 1000; box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3); animation: slideIn 0.3s ease-out;">
+        Service added successfully!
+    </div>
+
+    <script>
+        document.querySelectorAll('.add-service-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const serviceId = btn.getAttribute('data-id');
+                const serviceName = btn.getAttribute('data-name');
+
+                try {
+                    const response = await fetch('/guest/add-service', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ service_id: serviceId })
+                    });
+
+                    if (response.ok) {
+                        const toast = document.getElementById('toast');
+                        toast.textContent = `${serviceName} added to your stay!`;
+                        toast.style.display = 'block';
+                        setTimeout(() => { toast.style.display = 'none'; }, 3000);
+                    } else {
+                        const data = await response.json();
+                        alert(data.error || 'Failed to add service');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('An error occurred');
+                }
+            });
+        });
+    </script>
+    </div>
+    </main>
+</body>
+
+</html>

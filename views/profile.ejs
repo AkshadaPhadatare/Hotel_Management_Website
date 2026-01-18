@@ -1,0 +1,120 @@
+<%- include('partials/header') %>
+
+    <div class="main-content">
+        <h1 style="margin-bottom: 2rem;">My Profile</h1>
+
+        <div class="dashboard-grid">
+            <div class="card stagger-1" style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem;">
+                    <div class="avatar" style="width: 100px; height: 100px;">
+                        <img src="https://ui-avatars.com/api/?name=<%= guest.full_name %>&background=8b5cf6&color=fff&size=128"
+                            alt="Profile">
+                    </div>
+                    <div>
+                        <h2>
+                            <%= guest.full_name %>
+                        </h2>
+                        <p style="color: var(--text-muted);">Guest since <%= new
+                                Date(guest.created_at).toLocaleDateString() %>
+                        </p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <label style="color: var(--text-muted); font-size: 0.9rem;">Email</label>
+                        <p style="font-weight: 600; margin-top: 0.25rem;">
+                            <%= guest.email %>
+                        </p>
+                    </div>
+                    <div>
+                        <label style="color: var(--text-muted); font-size: 0.9rem;">Phone</label>
+                        <p style="font-weight: 600; margin-top: 0.25rem;">
+                            <%= guest.phone %>
+                        </p>
+                    </div>
+                    <div>
+                        <label style="color: var(--text-muted); font-size: 0.9rem;">ID Proof</label>
+                        <p style="font-weight: 600; margin-top: 0.25rem;">
+                            <%= guest.id_proof %>
+                        </p>
+                    </div>
+                </div>
+
+                <a href="#" class="btn" style="margin-top: 2rem;">Edit Settings</a>
+            </div>
+
+            <div class="card stagger-2"
+                style="background: linear-gradient(135deg, rgba(52, 211, 153, 0.1), rgba(217, 119, 6, 0.1));">
+                <h3><i class="fas fa-crown" style="color: #d97706; margin-right: 8px;"></i> Loyalty Status</h3>
+
+                <div style="margin-top: 1.5rem;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 0.5rem;">
+                        <div>
+                            <span style="font-size: 2rem; font-weight: 800; color: var(--text-main);">
+                                <%= guest.loyalty_points || 0 %>
+                            </span>
+                            <span style="color: var(--text-muted); font-size: 0.9rem;"> points</span>
+                        </div>
+                        <span
+                            style="padding: 0.3rem 0.8rem; background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); color: #166534; border-radius: 20px; font-size: 0.75rem; font-weight: 700; border: 1px solid #86efac; text-transform: uppercase;">
+                            <%= tier %>
+                                TIER
+                        </span>
+                    </div>
+
+                    <div
+                        style="width: 100%; height: 8px; background: rgba(0,0,0,0.05); border-radius: 10px; margin-bottom: 0.5rem; overflow: hidden;">
+                        <div
+                            style="width: <%= progress %>%; height: 100%; background: linear-gradient(to right, var(--primary), var(--secondary)); border-radius: 10px; position: relative; overflow: hidden;">
+                            <div
+                                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent); animation: shimmer 2s infinite;">
+                            </div>
+                        </div>
+                    </div>
+                    <% if (nextTier !=='Max' ) { %>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 2rem;">
+                            <%= pointsNeeded %> points to <strong>
+                                    <%= nextTier %> Tier
+                                </strong>
+                        </p>
+                        <% } else { %>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 2rem;">
+                                You have reached the highest tier!
+                            </p>
+                            <% } %>
+
+                                <h4 style="font-size: 0.9rem; margin-bottom: 1rem; color: var(--text-main);">Your
+                                    Benfits</h4>
+                                <ul style="list-style: none; padding: 0; font-size: 0.9rem; color: var(--text-muted);">
+                                    <li style="margin-bottom: 0.5rem;"><i class="fas fa-check-circle"
+                                            style="color: var(--accent); margin-right: 8px;"></i> 10% Off on Room
+                                        Service</li>
+                                    <li style="margin-bottom: 0.5rem;"><i class="fas fa-check-circle"
+                                            style="color: var(--accent); margin-right: 8px;"></i> Early Check-in
+                                        (Subject to
+                                        availability)</li>
+                                    <li style="margin-bottom: 0.5rem; opacity: 0.5;"><i class="fas fa-lock"
+                                            style="color: var(--text-muted); margin-right: 8px;"></i> Free Airport
+                                        Pickup (Gold)
+                                    </li>
+                                </ul>
+                </div>
+
+                <style>
+                    @keyframes shimmer {
+                        0% {
+                            transform: translateX(-100%);
+                        }
+
+                        100% {
+                            transform: translateX(100%);
+                        }
+                    }
+                </style>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>

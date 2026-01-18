@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoices | Moonleaf Resort</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="bg-mesh"></div>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-hotel"></i>
+            <span>Moonleaf Resort</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="/rooms" class="nav-item">
+                <i class="fas fa-bed"></i>
+                <span>Rooms</span>
+            </a>
+            <a href="/bookings" class="nav-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Bookings</span>
+            </a>
+            <a href="/guests" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Guests</span>
+            </a>
+            <a href="/staff" class="nav-item">
+                <i class="fas fa-user-tie"></i>
+                <span>Staff</span>
+            </a>
+            <a href="/services" class="nav-item">
+                <i class="fas fa-concierge-bell"></i>
+                <span>Services</span>
+            </a>
+            <a href="/invoices" class="nav-item active">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Billing</span>
+            </a>
+            <a href="/reviews" class="nav-item">
+                <i class="fas fa-star"></i>
+                <span>Reviews</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-wrapper">
+        <header class="top-bar">
+            <h2>Guest Billing & Invoices</h2>
+            <button class="btn" style="margin-top:0" onclick="window.print()">
+                <i class="fas fa-print"></i> Print
+            </button>
+        </header>
+
+        <% if (locals.guests) { %>
+            <!-- List View (Default) -->
+            <div class="card" style="padding: 0; overflow: hidden; border-radius: 20px;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead style="background: rgba(255,255,255,0.02);">
+                        <tr>
+                            <th
+                                style="padding: 1.5rem; text-align: left; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">
+                                Guest Details</th>
+                            <th
+                                style="padding: 1.5rem; text-align: left; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">
+                                Room Info</th>
+                            <th
+                                style="padding: 1.5rem; text-align: left; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">
+                                Stay Duration</th>
+                            <th
+                                style="padding: 1.5rem; text-align: right; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">
+                                Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (guests.length> 0) { %>
+                            <% guests.forEach(g=> { %>
+                                <tr style="border-bottom: 1px solid var(--glass-border);">
+                                    <td style="padding: 1.25rem 1.5rem;">
+                                        <div style="font-weight: 700; font-size: 1rem;">
+                                            <%= g.full_name %>
+                                        </div>
+                                        <div style="color: var(--text-muted); font-size: 0.85rem;">
+                                            <%= g.email %>
+                                        </div>
+                                    </td>
+                                    <td style="padding: 1.25rem 1.5rem;">
+                                        <span
+                                            style="background: rgba(255,255,255,0.1); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem;">
+                                            Room <%= g.room_number %> (<%= g.room_type %>)
+                                        </span>
+                                    </td>
+                                    <td style="padding: 1.25rem 1.5rem;">
+                                        <%= new Date(g.check_in_date).toLocaleDateString() %> - <%= new
+                                                Date(g.check_out_date).toLocaleDateString() %>
+                                    </td>
+                                    <td style="padding: 1.25rem 1.5rem; text-align: right;">
+                                        <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                            <button class="btn"
+                                                style="margin-top:0; background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.4rem 0.8rem; font-size: 0.8rem;"
+                                                onclick="addService('<%= g.booking_id %>')">
+                                                <i class="fas fa-plus"></i> Add Service
+                                            </button>
+                                            <a href="/invoices?id=<%= g.booking_id %>" class="btn"
+                                                style="margin-top:0; padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+                                                Generate Bill
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                                    <% } else { %>
+                                        <tr>
+                                            <td colspan="4"
+                                                style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                                                No currently checked-in guests found.
+                                            </td>
+                                        </tr>
+                                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Add Service Modal -->
+            <div id="serviceModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeServiceModal()">&times;</span>
+                    <h2 style="margin-bottom: 1.5rem;">Add Service to Bill</h2>
+                    <form id="addServiceForm" onsubmit="submitService(event)">
+                        <input type="hidden" name="booking_id" id="serviceBookingId">
+
+                        <div class="form-group">
+                            <label>Select Service</label>
+                            <select name="service_id" required id="serviceSelect">
+                                <!-- Loaded via JS -->
+                                <option>Loading...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Quantity</label>
+                            <input type="number" name="quantity" value="1" min="1" required>
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%;">Add to Bill</button>
+                    </form>
+                </div>
+            </div>
+
+            <script>
+                const serviceModal = document.getElementById('serviceModal');
+
+                function closeServiceModal() {
+                    serviceModal.style.display = 'none';
+                }
+
+                async function addService(bookingId) {
+                    document.getElementById('serviceBookingId').value = bookingId;
+
+                    // Fetch available services
+                    try {
+                        const res = await fetch('/api/services');
+                        let services = [];
+                        if (res.ok) {
+                            services = await res.json();
+                        }
+
+                        // Fallback services if API returns empty
+                        if (services.length === 0) {
+                            services = [
+                                { id: 1, service_name: 'Room Service', price: 2000 },
+                                { id: 2, service_name: 'Laundry', price: 500 },
+                                { id: 3, service_name: 'Spa', price: 3000 }
+                            ];
+                        }
+
+                        const select = document.getElementById('serviceSelect');
+                        select.innerHTML = services.map(s =>
+                            `<option value="${s.id}">${s.service_name || s.name} - ₹${s.price}</option>`
+                        ).join('');
+
+                        serviceModal.style.display = 'block';
+                    } catch (e) {
+                        console.error(e);
+                        alert('Failed to load services');
+                    }
+                }
+
+                async function submitService(e) {
+                    e.preventDefault();
+                    const formData = new FormData(e.target);
+                    // Convert formData to JSON object
+                    const data = Object.fromEntries(formData.entries());
+
+                    try {
+                        const response = await fetch('/api/booking-services', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data)
+                        });
+
+                        if (response.ok) {
+                            alert('Service added successfully!');
+                            closeServiceModal();
+                            // Optionally reload to see updated totals if we were on the view page, 
+                            // but currently we are on the list page.
+                        } else {
+                            const err = await response.json();
+                            alert('Error: ' + err.error);
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        alert('Failed to add service.');
+                    }
+                }
+            </script>
+
+            <% } else if (locals.booking) { %>
+                <!-- Specific Invoice View -->
+                <article class="card"
+                    style="max-width: 900px; margin: 0 auto; padding: 4rem; border-radius: 32px; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(30px);">
+                    <div style="margin-bottom: 2rem;">
+                        <a href="/invoices" style="color: var(--primary); text-decoration: none; font-weight: 600;">
+                            <i class="fas fa-arrow-left"></i> Back to List
+                        </a>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4rem;">
+                        <div>
+                            <h1
+                                style="color: var(--primary); font-size: 3rem; font-weight: 800; margin-bottom: 0.5rem;">
+                                INVOICE
+                            </h1>
+                            <p style="color: var(--text-muted); font-size: 1.1rem;">Invoice Number: #INV-<%=
+                                    String(booking.id).padStart(5, '0' ) %>
+                            </p>
+                        </div>
+                        <div style="text-align: right;">
+                            <h3 style="margin-bottom: 0.5rem;">Moonleaf Resort</h3>
+                            <p style="color: var(--text-muted);">123 Azure Drive, Suite 500</p>
+                            <p style="color: var(--text-muted);">California, CA 90210</p>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-bottom: 4rem;">
+                        <div>
+                            <h4
+                                style="text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); font-size: 0.8rem; margin-bottom: 1rem;">
+                                Billed To</h4>
+                            <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem;">
+                                <%= booking.full_name %>
+                            </h3>
+                            <p style="color: var(--text-muted);">
+                                <%= booking.email %>
+                            </p>
+                        </div>
+                        <div style="text-align: right;">
+                            <h4
+                                style="text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); font-size: 0.8rem; margin-bottom: 1rem;">
+                                Invoice Date</h4>
+                            <p style="font-size: 1.1rem; font-weight: 600;">
+                                <%= new Date().toLocaleDateString('en-US', { month: 'long' , day: 'numeric' ,
+                                    year: 'numeric' }) %>
+                            </p>
+                        </div>
+                    </div>
+
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 3rem;">
+                        <thead style="border-bottom: 1px solid var(--glass-border);">
+                            <tr>
+                                <th style="padding: 1.5rem 0; text-align: left; color: var(--text-muted);">Description
+                                </th>
+                                <th style="padding: 1.5rem 0; text-align: center; color: var(--text-muted);">Quantity
+                                </th>
+                                <th style="padding: 1.5rem 0; text-align: right; color: var(--text-muted);">Unit Price
+                                </th>
+                                <th style="padding: 1.5rem 0; text-align: right; color: var(--text-muted);">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% const checkIn=new Date(booking.check_in_date); const checkOut=new
+                                Date(booking.check_out_date); const nights=Math.ceil((checkOut - checkIn) / (1000 * 60 *
+                                60 * 24)) || 1; const roomTotal=nights * booking.price_per_night; let
+                                subtotal=roomTotal; %>
+                                <tr>
+                                    <td style="padding: 1.5rem 0; font-weight: 600;">
+                                        <%= booking.room_type %> Room (<%= booking.room_number %>) - <%= nights %>
+                                                    Night(s)
+                                    </td>
+                                    <td style="padding: 1.5rem 0; text-align: center;">1</td>
+                                    <td style="padding: 1.5rem 0; text-align: right;">₹<%= booking.price_per_night %>
+                                    </td>
+                                    <td style="padding: 1.5rem 0; text-align: right; font-weight: 700;">₹<%=
+                                            roomTotal.toFixed(2) %>
+                                    </td>
+                                </tr>
+
+                                <% services.forEach(service=> {
+                                    const serviceAmount = service.price * service.quantity;
+                                    subtotal += serviceAmount;
+                                    %>
+                                    <tr>
+                                        <td style="padding: 1.5rem 0; font-weight: 600;">
+                                            <%= service.service_name %>
+                                        </td>
+                                        <td style="padding: 1.5rem 0; text-align: center;">
+                                            <%= service.quantity %>
+                                        </td>
+                                        <td style="padding: 1.5rem 0; text-align: right;">₹<%= service.price %>
+                                        </td>
+                                        <td style="padding: 1.5rem 0; text-align: right; font-weight: 700;">₹<%=
+                                                serviceAmount.toFixed(2) %>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                        </tbody>
+                    </table>
+
+                    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 1rem;">
+                        <% const tax=subtotal * 0.12; const total=subtotal + tax; %>
+                            <div
+                                style="width: 300px; display: flex; justify-content: space-between; color: var(--text-muted);">
+                                <span>Subtotal</span>
+                                <span>₹<%= subtotal.toFixed(2) %></span>
+                            </div>
+                            <div
+                                style="width: 300px; display: flex; justify-content: space-between; color: var(--text-muted); border-bottom: 1px solid var(--glass-border); padding-bottom: 1.5rem;">
+                                <span>Service Tax (12%)</span>
+                                <span>₹<%= tax.toFixed(2) %></span>
+                            </div>
+                            <div
+                                style="width: 300px; display: flex; justify-content: space-between; padding-top: 1rem;">
+                                <span style="font-size: 1.5rem; font-weight: 800;">TOTAL DUE</span>
+                                <span style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">₹<%=
+                                        total.toFixed(2) %></span>
+                            </div>
+                    </div>
+
+                    <div
+                        style="margin-top: 5rem; padding-top: 2rem; border-top: 1px solid var(--glass-border); text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+                        <p>Thank you for choosing Moonleaf Resort. We hope you enjoyed your stay.</p>
+                        <p style="margin-top: 0.5rem;">Terms: Payment due within 7 days. Late fees may apply.</p>
+                    </div>
+                </article>
+                <% } %>
+    </main>
+
+    <style>
+        @media print {
+
+            .sidebar,
+            .bg-mesh,
+            .btn,
+            .top-bar {
+                display: none;
+            }
+
+            .card {
+                background: white !important;
+                color: black !important;
+                padding: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+
+            .main-wrapper {
+                padding: 0 !important;
+            }
+
+            * {
+                color: black !important;
+            }
+        }
+
+        /* Service Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: rgba(23, 23, 23, 0.95);
+            margin: 10% auto;
+            padding: 2rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .close {
+            color: var(--text-muted);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-light);
+        }
+    </style>
+</body>
+
+</html>

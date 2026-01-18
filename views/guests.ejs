@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Directory | Moonleaf Resort</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="bg-mesh"></div>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-hotel"></i>
+            <span>Moonleaf Resort</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="/rooms" class="nav-item">
+                <i class="fas fa-bed"></i>
+                <span>Rooms</span>
+            </a>
+            <a href="/bookings" class="nav-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Bookings</span>
+            </a>
+            <a href="/guests" class="nav-item active">
+                <i class="fas fa-users"></i>
+                <span>Guests</span>
+            </a>
+            <a href="/staff" class="nav-item">
+                <i class="fas fa-user-tie"></i>
+                <span>Staff</span>
+            </a>
+            <a href="/services" class="nav-item">
+                <i class="fas fa-concierge-bell"></i>
+                <span>Services</span>
+            </a>
+            <a href="/invoices" class="nav-item">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Billing</span>
+            </a>
+            <a href="/reviews" class="nav-item">
+                <i class="fas fa-star"></i>
+                <span>Reviews</span>
+            </a>
+            <div style="margin: 1.5rem 0; border-top: 1px solid var(--glass-border);"></div>
+            <a href="/welcome" class="nav-item" target="_blank">
+                <i class="fas fa-external-link-alt"></i>
+                <span>Guest Portal</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-wrapper">
+        <header class="top-bar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search guests...">
+            </div>
+            <div class="user-profile">
+                <div style="text-align: right;">
+                    <p style="font-weight: 700; margin-bottom: 2px;">Alex Rivera</p>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Hotel Admin</p>
+                </div>
+                <div class="avatar">
+                    <img src="https://ui-avatars.com/api/?name=Alex+Rivera&background=random" alt="Admin">
+                </div>
+            </div>
+        </header>
+
+        <section style="margin-bottom: 3rem;">
+            <h1>Guest Directory</h1>
+            <p style="color: var(--text-muted);">Manage registered guests and their profiles.</p>
+        </section>
+
+        <div class="card" style="padding: 0; overflow: hidden;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead style="background: rgba(255, 255, 255, 0.05);">
+                    <tr>
+                        <th style="padding: 1.5rem 2rem;">Name</th>
+                        <th style="padding: 1.5rem 2rem;">Contact info</th>
+                        <th style="padding: 1.5rem 2rem;">ID Proof</th>
+                        <th style="padding: 1.5rem 2rem;">Registered On</th>
+                        <th style="padding: 1.5rem 2rem;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (guests.length===0) { %>
+                        <tr>
+                            <td colspan="5" style="padding: 3rem; text-align: center; color: var(--text-muted);">No
+                                guests found in the directory.</td>
+                        </tr>
+                        <% } %>
+                            <% guests.forEach(guest=> { %>
+                                <tr style="border-bottom: 1px solid var(--glass-border); transition: background 0.3s;"
+                                    onmouseover="this.style.background='rgba(255,255,255,0.02)'"
+                                    onmouseout="this.style.background='transparent'">
+                                    <td style="padding: 1.5rem 2rem;">
+                                        <div style="display: flex; align-items: center; gap: 1rem;">
+                                            <img src="https://ui-avatars.com/api/?name=<%= guest.full_name %>&background=random"
+                                                style="width: 35px; height: 35px; border-radius: 50%;">
+                                            <span style="font-weight: 700;">
+                                                <%= guest.full_name %>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td style="padding: 1.5rem 2rem;">
+                                        <div style="font-size: 0.9rem;">
+                                            <%= guest.email %>
+                                        </div>
+                                        <div style="font-size: 0.8rem; color: var(--text-muted);">
+                                            <%= guest.phone %>
+                                        </div>
+                                    </td>
+                                    <td style="padding: 1.5rem 2rem; color: var(--text-muted);">
+                                        <%= guest.id_proof %>
+                                    </td>
+                                    <td style="padding: 1.5rem 2rem;">
+                                        <%= new Date(guest.created_at).toLocaleDateString() %>
+                                    </td>
+                                    <td style="padding: 1.5rem 2rem;">
+                                        <a href="/guests/<%= guest.id %>" class="btn"
+                                            style="margin: 0; padding: 0.5rem 1rem; font-size: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); text-decoration: none; display: inline-block;">View
+                                            Details</a>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+
+</html>

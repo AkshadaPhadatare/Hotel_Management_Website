@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Moonleaf Resort</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="bg-mesh"></div>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-hotel"></i>
+            <span>Moonleaf Resort</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-item active">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="/rooms" class="nav-item">
+                <i class="fas fa-bed"></i>
+                <span>Rooms</span>
+            </a>
+            <a href="/bookings" class="nav-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Bookings</span>
+            </a>
+            <a href="/guests" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Guests</span>
+            </a>
+            <a href="/staff" class="nav-item">
+                <i class="fas fa-user-tie"></i>
+                <span>Staff</span>
+            </a>
+            <a href="/services" class="nav-item">
+                <i class="fas fa-concierge-bell"></i>
+                <span>Services</span>
+            </a>
+            <a href="/invoices" class="nav-item">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Billing</span>
+            </a>
+            <a href="/reviews" class="nav-item">
+                <i class="fas fa-star"></i>
+                <span>Reviews</span>
+            </a>
+            <div style="margin: 1.5rem 0; border-top: 1px solid var(--glass-border);"></div>
+
+            <a href="/welcome" class="nav-item" target="_blank"
+                style="background: linear-gradient(to right, rgba(139, 92, 246, 0.1), transparent);">
+                <i class="fas fa-external-link-alt"></i>
+                <span>Guest Portal</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-wrapper">
+        <header class="top-bar">
+            <div class="search-box" style="position: relative;">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Search for guest name..."
+                    onkeyup="handleGlobalSearch(this.value)">
+                <div id="searchResults" class="search-results-dropdown"></div>
+            </div>
+
+            <div class="user-profile">
+                <div style="text-align: right;">
+                    <p style="font-weight: 700; margin-bottom: 2px;">Alex Rivera</p>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Hotel Admin</p>
+                </div>
+                <div class="avatar">
+                    <img src="https://ui-avatars.com/api/?name=Alex+Rivera&background=random" alt="Admin">
+                </div>
+            </div>
+        </header>
+
+        <section class="hero-section" style="margin-bottom: 3rem;">
+            <h1
+                style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; background: linear-gradient(to right, var(--primary-dark), var(--text-muted)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                Welcome to Moonleaf Resort
+            </h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem;">Manage your hotel operations,
+                rooms, and guests efficiently.</p>
+
+            <button class="btn" onclick="simulateNotification()">
+                <i class="fas fa-bolt" style="margin-right: 8px;"></i> Simulate New Booking
+            </button>
+
+            <!-- Weather Widget -->
+            <div id="weather-widget"
+                style="margin-top: 2rem; background: var(--card-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1rem 1.5rem; display: inline-flex; align-items: center; gap: 1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-left: 1rem;">
+                <div id="weather-icon-container"
+                    style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(253, 160, 133, 0.4);">
+                    <i class="fas fa-sun" id="weather-icon" style="color: white; font-size: 1.2rem;"></i>
+                </div>
+                <div>
+                    <h4 style="margin: 0; font-size: 0.9rem; color: var(--text-main);">Moonleaf Resort</h4>
+                    <p id="weather-text" style="margin: 0; font-size: 0.8rem; color: var(--text-muted);">Loading
+                        weather...</p>
+                </div>
+            </div>
+
+            <script>
+                async function fetchWeather() {
+                    try {
+                        // Coordinates for Goa, India (Resort vibe)
+                        const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=15.2993&longitude=74.1240&current_weather=true');
+                        const data = await response.json();
+                        const weather = data.current_weather;
+
+                        const temp = Math.round(weather.temperature);
+                        const code = weather.weathercode;
+                        let desc = 'Sunny';
+                        let icon = 'fa-sun';
+                        let gradient = 'linear-gradient(135deg, #f6d365 0%, #fda085 100%)';
+
+                        // Simple WMO code mapping
+                        if (code >= 1 && code <= 3) { desc = 'Partly Cloudy'; icon = 'fa-cloud-sun'; gradient = 'linear-gradient(135deg, #94a3b8 0%, #cbd5e1 100%)'; } // Slate/Grey
+                        else if (code >= 45 && code <= 48) { desc = 'Foggy'; icon = 'fa-smog'; gradient = 'linear-gradient(135deg, #d6d3d1 0%, #a8a29e 100%)'; } // Warm Grey
+                        else if (code >= 51 && code <= 67) { desc = 'Rainy'; icon = 'fa-cloud-rain'; gradient = 'linear-gradient(135deg, #0f766e 0%, #14b8a6 100%)'; } // Teal
+                        else if (code >= 80 && code <= 99) { desc = 'Stormy'; icon = 'fa-bolt'; gradient = 'linear-gradient(135deg, #422006 0%, #78350f 100%)'; } // Dark Earth
+
+                        document.getElementById('weather-text').innerText = `${temp}°C, ${desc}`;
+                        document.getElementById('weather-icon').className = `fas ${icon}`;
+                        document.getElementById('weather-icon-container').style.background = gradient;
+
+                    } catch (err) {
+                        console.error('Weather fetch failed:', err);
+                        document.getElementById('weather-text').innerText = 'Weather unavailable';
+                    }
+                }
+
+                // Fetch on load
+                fetchWeather();
+            </script>
+        </section>
+
+        <!-- Dynamic Stats -->
+        <div class="stats-grid">
+            <div class="stat-card stagger-1" onclick="window.location.href='/rooms?filter=Available'"
+                style="cursor: pointer;">
+                <div class="stat-icon icon-blue">
+                    <i class="fas fa-door-open"></i>
+                </div>
+                <div>
+                    <h4
+                        style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">
+                        Available</h4>
+                    <p style="font-size: 1.5rem; font-weight: 800;">
+                        <%= stats.available || 0 %>
+                    </p>
+                </div>
+            </div>
+            <div class="stat-card stagger-2" onclick="window.location.href='/rooms?filter=Occupied'"
+                style="cursor: pointer;">
+                <div class="stat-icon icon-purple">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <div>
+                    <h4
+                        style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">
+                        Occupied</h4>
+                    <p style="font-size: 1.5rem; font-weight: 800;">
+                        <%= stats.occupied || 0 %>
+                    </p>
+                </div>
+            </div>
+            <div class="stat-card stagger-3" onclick="window.location.href='/rooms?filter=Maintenance'"
+                style="cursor: pointer;">
+                <div class="stat-icon icon-pink">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div>
+                    <h4
+                        style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">
+                        Under Maintenance</h4>
+                    <p style="font-size: 1.5rem; font-weight: 800;">
+                        <%= stats.maintenance || 0 %>
+                    </p>
+                </div>
+            </div>
+            <div class="stat-card stagger-4" onclick="openRevenueModal()" style="cursor: pointer;">
+                <div class="stat-icon icon-green">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div style="flex: 1;">
+                    <h4
+                        style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">
+                        Revenue</h4>
+                    <p style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.2rem;">₹<%=
+                            revenue.toLocaleString('en-IN') %>
+                    </p>
+
+                    <div
+                        style="display: flex; align-items: center; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 2px;">
+                        <span>Progress</span>
+                        <span>85%</span>
+                    </div>
+                    <div
+                        style="width: 100%; height: 6px; background: rgba(0,0,0,0.05); border-radius: 10px; overflow: hidden;">
+                        <div style="width: 85%; height: 100%; background: #059669; border-radius: 10px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        </div>
+
+        <!-- Occupied Rooms Release Status Removed Request -->
+
+        <!-- Analytics Cards -->
+        <div class="stats-grid" style="grid-template-columns: 2fr 1fr; margin-bottom: 3rem;">
+            <!-- Occupancy Chart -->
+            <div class="card stagger-5" style="display: flex; gap: 2rem; align-items: center;">
+                <div style="flex: 1;">
+                    <h3 style="margin-bottom: 0.5rem;">Occupancy Overview</h3>
+                    <p style="margin-bottom: 2rem; color: var(--text-muted);">Real-time room status distribution.</p>
+
+                    <div style="display: flex; gap: 1.5rem;">
+                        <div>
+                            <span
+                                style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Available</span>
+                            <strong style="color: #3b82f6; font-size: 1.2rem;">
+                                <%= stats.available || 0 %>
+                            </strong>
+                        </div>
+                        <div>
+                            <span
+                                style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Occupied</span>
+                            <strong style="color: #d97706; font-size: 1.2rem;">
+                                <%= stats.occupied || 0 %>
+                            </strong>
+                        </div>
+                        <div>
+                            <span
+                                style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Utilized</span>
+                            <strong style="color: var(--primary); font-size: 1.2rem;">
+                                <%= Math.round(((stats.occupied || 0) / (stats.total || 1)) * 100) %>%
+                            </strong>
+                        </div>
+                    </div>
+                </div>
+                <div style="width: 140px; height: 140px; position: relative;">
+                    <canvas id="occupancyChart"></canvas>
+                    <div
+                        style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+                        <span style="font-size: 1.2rem; font-weight: 800; color: var(--text-main);">
+                            <%= stats.total || 0 %>
+                        </span>
+                        <span
+                            style="display: block; font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase;">Total</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity List -->
+            <div class="card stagger-6" style="padding: 1.5rem;">
+                <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Recent Bookings</h3>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <% if (recentBookings && recentBookings.length> 0) { %>
+                        <% recentBookings.slice(0, 3).forEach(booking=> { %>
+                            <div
+                                style="display: flex; align-items: center; gap: 10px; padding-bottom: 0.8rem; border-bottom: 1px solid var(--glass-border);">
+                                <div
+                                    style="width: 35px; height: 35px; background: rgba(5, 150, 105, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <p style="font-size: 0.9rem; font-weight: 600; margin-bottom: 2px;">
+                                        <%= booking.full_name %>
+                                    </p>
+                                    <p style="font-size: 0.75rem; color: var(--text-muted);">
+                                        Room <%= booking.room_number %> • <%= new
+                                                Date(booking.created_at).toLocaleDateString() %>
+                                    </p>
+                                </div>
+                                <span style="font-size: 0.75rem; font-weight: 700; color: var(--primary);">+₹<%=
+                                        booking.total_amount %></span>
+                            </div>
+                            <% }) %>
+                                <% } else { %>
+                                    <p style="text-align: center; color: var(--text-muted); padding: 1rem;">No recent
+                                        activity</p>
+                                    <% } %>
+                                        <a href="/bookings"
+                                            style="text-align: center; font-size: 0.8rem; color: var(--primary); text-decoration: none; font-weight: 600;">View
+                                            All Activity</a>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Initialize Occupancy Chart when DOM is ready
+            document.addEventListener('DOMContentLoaded', function () {
+                const ctx = document.getElementById('occupancyChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Available', 'Occupied', 'Maintenance'],
+                        datasets: [{
+                            data: [
+                                <%= stats.available || 0 %>, 
+                                <%= stats.occupied || 0 %>, 
+                                <%= stats.maintenance || 0 %>
+                            ],
+                            backgroundColor: [
+                                '#3b82f6', // Blue
+                                '#d97706', // Amber
+                                '#f43f5e'  // Rose
+                            ],
+                            borderWidth: 0,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        cutout: '75%',
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                enabled: true
+                            }
+                        }
+                    }
+                });
+            });
+        </script>
+        <style>
+            .release-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+
+            .release-card {
+                background: rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(10px);
+                border: 1px solid var(--glass-border);
+                border-radius: 16px;
+                padding: 1rem;
+                transition: transform 0.3s ease;
+            }
+
+            .release-card:hover {
+                transform: translateY(-5px);
+                background: rgba(255, 255, 255, 0.08);
+            }
+
+            .room-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1rem;
+            }
+
+            .room-number {
+                font-size: 1.1rem;
+                font-weight: 800;
+                color: var(--text-light);
+            }
+
+            .room-badge {
+                font-size: 0.7rem;
+                padding: 0.2rem 0.6rem;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 20px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .release-time {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                background: rgba(0, 0, 0, 0.2);
+                padding: 0.8rem;
+                border-radius: 12px;
+            }
+
+            .empty-state {
+                grid-column: 1 / -1;
+                text-align: center;
+                padding: 2rem;
+                background: rgba(255, 255, 255, 0.03);
+                border-radius: 16px;
+                border: 1px dashed var(--glass-border);
+            }
+        </style>
+
+        <div class="dashboard-grid">
+            <div class="card stagger-1" onclick="location.href='/bookings'">
+                <i class="fas fa-calendar-alt"></i>
+                <h3>Reservations</h3>
+                <p>Manage all upcoming and past bookings in real-time. Update stays and check-in statuses.</p>
+                <a href="/bookings" class="btn">View Bookings</a>
+            </div>
+
+            <div class="card stagger-2" onclick="location.href='/rooms'">
+                <i class="fas fa-bed"></i>
+                <h3>Room Inventory</h3>
+                <p>Monitor availability across single, double, and deluxe suites. Track maintenance logs.</p>
+                <a href="/rooms" class="btn">Manage Rooms</a>
+            </div>
+
+            <div class="card stagger-3" onclick="location.href='/guests'">
+                <i class="fas fa-id-card"></i>
+                <h3>Guest Profiles</h3>
+                <p>Access detailed history, preferences, and loyalty program status for all guests.</p>
+                <a href="/guests" class="btn">Directory</a>
+            </div>
+
+            <div class="card stagger-4" onclick="location.href='/invoices'">
+                <i class="fas fa-money-check-alt"></i>
+                <h3>Financials</h3>
+                <p>Generate high-end invoices, track payment status, and review daily revenue reports.</p>
+                <a href="/invoices" class="btn">Billing</a>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <!-- Revenue Chart Modal -->
+    <div id="revenueModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close" onclick="closeRevenueModal()">&times;</span>
+            <h2 style="margin-bottom: 1.5rem; color: var(--text-light);">Revenue Overview</h2>
+            <div style="height: 400px; width: 100%;">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-toast" class="notification-toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle toast-icon"></i>
+            <div>
+                <strong style="display: block; margin-bottom: 2px;">New Reservation!</strong>
+                <p id="notification-message" style="font-size: 0.9rem; color: var(--text-muted);"></p>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        // Revenue Modal Logic
+        const revModal = document.getElementById('revenueModal');
+        let myChart = null;
+
+        function openRevenueModal() {
+            revModal.style.display = "block";
+            renderChart();
+        }
+
+        function closeRevenueModal() {
+            revModal.style.display = "none";
+        }
+
+        window.onclick = function (event) {
+            if (event.target == revModal) {
+                closeRevenueModal();
+            }
+        }
+
+        function renderChart() {
+            const ctx = document.getElementById('revenueChart').getContext('2d');
+
+            // Destroy previous chart instance if exists
+            if (myChart) {
+                myChart.destroy();
+            }
+
+            // Create gradient
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(16, 185, 129, 0.5)');
+            gradient.addColorStop(1, 'rgba(16, 185, 129, 0)');
+
+            myChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Weekly Revenue (₹)',
+                        data: [1200, 1900, 3000, 5000, 2000, 3000, 4500],
+                        backgroundColor: gradient,
+                        borderColor: '#10b981',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#10b981',
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#9ca3af'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#9ca3af'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#9ca3af'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+    <script>
+        const socket = io();
+        const toast = document.getElementById('notification-toast');
+        const msg = document.getElementById('notification-message');
+
+        socket.on('notification', (data) => {
+            msg.textContent = data.message;
+            toast.style.display = 'block';
+            toast.style.animation = 'slideIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards';
+
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.5s forwards';
+                setTimeout(() => { toast.style.display = 'none'; }, 500);
+            }, 5000);
+        });
+
+        function simulateNotification() {
+            socket.emit('new_booking', { roomNumber: Math.floor(Math.random() * 500) + 100 });
+        }
+    </script>
+
+    <style>
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100%) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--bg-dark);
+            margin: 5% auto;
+            padding: 2rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            width: 90%;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            color: var(--text-muted);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: var(--text-light);
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+    <style>
+        .search-results-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: var(--card-bg);
+            /* Solid background backup */
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            margin-top: 0.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 9999;
+            /* Very high z-index */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .search-result-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            /* Force white text */
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-result-item:hover {
+            background: var(--card-hover);
+        }
+    </style>
+
+    <script>
+        let searchTimeout;
+
+        function handleGlobalSearch(query) {
+            clearTimeout(searchTimeout);
+            const dropdown = document.getElementById('searchResults');
+
+            if (!query || query.length < 2) {
+                dropdown.style.display = 'none';
+                return;
+            }
+
+            searchTimeout = setTimeout(async () => {
+                try {
+                    const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+                    const results = await response.json();
+
+                    dropdown.innerHTML = '';
+
+                    if (results.length === 0) {
+                        dropdown.innerHTML = '<div style="padding: 1rem; color: var(--text-muted); text-align: center;">No guests found</div>';
+                    } else {
+                        results.forEach(guest => {
+                            const div = document.createElement('div');
+                            div.className = 'search-result-item';
+                            div.onclick = () => window.location.href = `/guests/${guest.id}`;
+                            div.innerHTML = `
+                                <img src="https://ui-avatars.com/api/?name=${guest.full_name}&background=random" style="width: 32px; height: 32px; border-radius: 50%;">
+                                <div>
+                                    <div style="font-weight: 600; font-size: 0.9rem;">${guest.full_name}</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted);">${guest.email}</div>
+                                </div>
+                            `;
+                            dropdown.appendChild(div);
+                        });
+                    }
+                    dropdown.style.display = 'block';
+                } catch (err) {
+                    console.error(err);
+                }
+            }, 300);
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function (e) {
+            const dropdown = document.getElementById('searchResults');
+            const searchBox = document.querySelector('.search-box');
+            if (!searchBox.contains(e.target)) {
+                dropdown.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>

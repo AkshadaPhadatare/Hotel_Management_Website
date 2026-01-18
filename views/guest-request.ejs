@@ -1,0 +1,155 @@
+<%- include('partials/header') %>
+
+    <div class="main-content">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h1 style="margin-bottom: 2rem; color: var(--text-main);">Digital Concierge</h1>
+
+            <!-- New Request Form -->
+            <div class="card" style="margin-bottom: 3rem;">
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary);">New Request</h3>
+                <form action="/guest/request" method="POST" style="display: grid; gap: 1.5rem;">
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">What do you
+                            need?</label>
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem;">
+                            <label class="service-option">
+                                <input type="radio" name="request_type" value="Housekeeping" checked>
+                                <span class="option-content">
+                                    <i class="fas fa-broom"></i>
+                                    Housekeeping
+                                </span>
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="request_type" value="Toiletries">
+                                <span class="option-content">
+                                    <i class="fas fa-pump-soap"></i>
+                                    Toiletries
+                                </span>
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="request_type" value="Room Service">
+                                <span class="option-content">
+                                    <i class="fas fa-utensils"></i>
+                                    Room Service
+                                </span>
+                            </label>
+                            <label class="service-option">
+                                <input type="radio" name="request_type" value="Maintenance">
+                                <span class="option-content">
+                                    <i class="fas fa-tools"></i>
+                                    Maintenance
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Additional
+                            Details</label>
+                        <textarea name="details" rows="3" placeholder="e.g., Extra towels, Leaky faucet, etc."
+                            style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.5); font-family: inherit; resize: none;"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Submit Request</button>
+                </form>
+            </div>
+
+            <!-- Request History -->
+            <h3 style="margin-bottom: 1.5rem;">Your History</h3>
+
+            <% if (requests.length===0) { %>
+                <div
+                    style="text-align: center; color: var(--text-muted); padding: 3rem; background: rgba(255,255,255,0.2); border-radius: 16px;">
+                    <i class="fas fa-bell-slash" style="font-size: 2rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                    <p>No active requests.</p>
+                </div>
+                <% } else { %>
+                    <div style="display: grid; gap: 1rem;">
+                        <% requests.forEach(req=> { %>
+                            <div class="card"
+                                style="padding: 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+                                <div style="display: flex; gap: 1.5rem; align-items: center;">
+                                    <div style="
+                                width: 50px; height: 50px; 
+                                border-radius: 12px; 
+                                display: flex; align-items: center; justify-content: center;
+                                background: <%= req.request_type === 'Housekeeping' ? 'rgba(59, 130, 246, 0.1)' : 
+                                              req.request_type === 'Room Service' ? 'rgba(217, 119, 6, 0.1)' : 'rgba(16, 185, 129, 0.1)' %>;
+                                color: <%= req.request_type === 'Housekeeping' ? '#3b82f6' : 
+                                           req.request_type === 'Room Service' ? '#d97706' : '#10b981' %>;
+                            ">
+                                        <i
+                                            class="fas <%= req.request_type === 'Housekeeping' ? 'fa-broom' : 
+                                                  req.request_type === 'Toiletries' ? 'fa-pump-soap' : 
+                                                  req.request_type === 'Room Service' ? 'fa-utensils' : 'fa-info-circle' %>"></i>
+                                    </div>
+                                    <div>
+                                        <h4 style="margin-bottom: 0.2rem;">
+                                            <%= req.request_type %>
+                                        </h4>
+                                        <p style="font-size: 0.9rem; color: var(--text-muted);">
+                                            <%= req.details || 'No details provided' %>
+                                        </p>
+                                        <span style="font-size: 0.75rem; color: var(--text-muted); opacity: 0.8;">
+                                            <%= new Date(req.created_at).toLocaleString() %>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <span style="
+                            padding: 0.4rem 1rem; 
+                            border-radius: 20px; 
+                            font-size: 0.85rem; 
+                            font-weight: 600;
+                            <%= req.status === 'Pending' ? 'background: rgba(234, 179, 8, 0.1); color: #ca8a04;' : 
+                               req.status === 'Completed' ? 'background: rgba(22, 163, 74, 0.1); color: #16a34a;' : 
+                               'background: rgba(100, 116, 139, 0.1); color: #475569;' %>
+                        ">
+                                    <%= req.status %>
+                                </span>
+                            </div>
+                            <% }) %>
+                    </div>
+                    <% } %>
+
+        </div>
+    </div>
+
+    <style>
+        .service-option input {
+            display: none;
+        }
+
+        .option-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1.5rem;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-muted);
+        }
+
+        .service-option input:checked+.option-content {
+            border-color: var(--primary);
+            background: rgba(5, 150, 105, 0.1);
+            /* Emerald tint */
+            color: var(--primary);
+        }
+
+        .option-content:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .option-content i {
+            font-size: 1.5rem;
+        }
+    </style>
+
+    <%- include('partials/footer') %>

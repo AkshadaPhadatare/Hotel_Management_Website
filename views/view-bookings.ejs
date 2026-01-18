@@ -1,0 +1,94 @@
+<%- include('partials/header') %>
+
+    <div class="main-content">
+        <h1 style="margin-bottom: 2rem;">My Bookings</h1>
+
+        <% if (bookings.length===0) { %>
+            <div class="card" style="text-align: center; padding: 4rem;">
+                <i class="fas fa-calendar-times" style="font-size: 4rem; opacity: 0.2; margin-bottom: 2rem;"></i>
+                <h2>No bookings found</h2>
+                <p style="color: var(--text-muted); margin-top: 1rem;">You haven't made any reservations yet.</p>
+                <a href="/guest/book-room" class="btn">Explore Rooms</a>
+            </div>
+            <% } else { %>
+                <div class="card" style="padding: 0; overflow: hidden;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead style="background: rgba(255, 255, 255, 0.05);">
+                            <tr>
+                                <th style="padding: 1.5rem 2rem;">Room</th>
+                                <th style="padding: 1.5rem 2rem;">Type</th>
+                                <th style="padding: 1.5rem 2rem;">Check-in / Out</th>
+                                <th style="padding: 1.5rem 2rem;">Total</th>
+                                <th style="padding: 1.5rem 2rem;">Status</th>
+                                <th style="padding: 1.5rem 2rem;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% bookings.forEach(booking=> { %>
+                                <tr style="border-bottom: 1px solid var(--glass-border); transition: background 0.3s;"
+                                    onmouseover="this.style.background='rgba(255,255,255,0.02)'"
+                                    onmouseout="this.style.background='transparent'">
+                                    <td style="padding: 1.5rem 2rem; font-weight: 700;">#<%= booking.room_number %>
+                                    </td>
+                                    <td style="padding: 1.5rem 2rem; color: var(--text-muted);">
+                                        <%= booking.room_type %>
+                                    </td>
+                                    <td style="padding: 1.5rem 2rem;">
+                                        <div style="font-size: 0.9rem;">
+                                            <%= new Date(booking.check_in_date).toLocaleDateString() %>
+                                        </div>
+                                        <div style="font-size: 0.8rem; color: var(--text-muted);">
+                                            <%= new Date(booking.check_out_date).toLocaleDateString() %>
+                                        </div>
+                                    </td>
+
+                                    <td style="padding: 1.5rem 2rem; font-weight: 700; color: var(--accent);">₹<%=
+                                            booking.total_amount %>
+                                    </td>
+                                    <td style="padding: 1.5rem 2rem;">
+
+                                        <% let badgeColor='rgba(234, 179, 8, 0.2)' ; let textColor='#eab308' ; if
+                                            (booking.status==='Confirmed' ) { badgeColor='rgba(16, 185, 129, 0.2)' ;
+                                            textColor='#10b981' ; } else if (booking.status==='Cancelled' ) {
+                                            badgeColor='rgba(239, 68, 68, 0.2)' ; textColor='#ef4444' ; } %>
+                                            <span
+                                                style="padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.75rem; font-weight: 700; background: <%= badgeColor %>; color: <%= textColor %>;">
+                                                <%= booking.status.toUpperCase() %>
+                                            </span>
+                                    </td>
+
+                                    <td style="padding: 1.5rem 2rem;">
+                                        <div style="display: flex; gap: 10px; align-items: center;">
+                                            <% if (booking.status==='Pending' ) { %>
+                                                <a href="/guest/payment/<%= booking.id %>" class="btn"
+                                                    style="margin: 0; padding: 0.5rem 1rem; font-size: 0.8rem;">Pay
+                                                    Now</a>
+                                                <% } %>
+
+                                                    <% if (booking.status==='Pending' || booking.status==='Confirmed' )
+                                                        { %>
+                                                        <form action="/guest/cancel-booking/<%= booking.id %>"
+                                                            method="POST" style="display: inline;"
+                                                            onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+                                                            <button type="submit" class="btn"
+                                                                style="margin: 0; padding: 0.5rem 1rem; font-size: 0.8rem; background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); box-shadow: none;">
+                                                                Cancel
+                                                            </button>
+                                                        </form>
+                                                        <% } else { %>
+                                                            <span style="font-size: 0.8rem; color: var(--text-muted);">
+                                                                <%= booking.status==='Cancelled' ? 'Cancelled'
+                                                                    : 'View Details' %>
+                                                            </span>
+                                                            <% } %>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+                <% } %>
+    </div>
+
+    <%- include('partials/footer') %>
